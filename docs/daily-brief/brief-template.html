@@ -1,0 +1,83 @@
+<!--
+  AI Daily Brief — email template (email-client-safe)
+
+  WHY THIS FILE EXISTS
+  The header banner started rendering "transparent" (white text on no fill)
+  beginning with the Tuesday, June 2, 2026 edition. Cause: the generated HTML
+  kept the weekday COLOR for text/borders but dropped every `background` fill,
+  including the header cell. The header still sets color:#ffffff (white text)
+  with no background behind it -> invisible / "transparent" banner.
+
+  THE FIX (applied below)
+  Paint every filled surface with BOTH the legacy `bgcolor` HTML attribute and
+  an inline `background-color` (NOT the `background` shorthand, which is the
+  first thing email sanitizers strip). `bgcolor` is honored by virtually every
+  mail client, so the banner survives even if the CSS is stripped.
+
+  HOW TO USE
+  Replace the {{PLACEHOLDERS}} when generating each edition. Set
+  {{HEADER_COLOR}} from the weekday map below. Keep the bgcolor attributes.
+
+  WEEKDAY COLOR MAP (recovered from past editions)
+    Monday     #fa5a41   (coral)
+    Tuesday    #1eb0dc   (sky blue)
+    Wednesday  #88ce36   (lime green)
+    Thursday   #806ed2   (purple)
+    Friday     #ffaf1a   (amber)
+    Saturday   #1ec8a4   (teal)
+    Sunday     #074e92   (navy)
+-->
+<div style="margin:0;padding:0;background-color:#f6f6f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#2c2c2c">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f6f6" style="background-color:#f6f6f6;padding:24px 0">
+<tbody><tr><td align="center">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:12px;overflow:hidden">
+<tbody>
+
+<!-- HEADER BANNER — bgcolor is what makes the weekday color show. Do not remove it. -->
+<tr><td bgcolor="{{HEADER_COLOR}}" style="background-color:{{HEADER_COLOR}};padding:28px 32px;color:#ffffff">
+  <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:0.92;font-weight:600">AI Daily Brief</div>
+  <div style="font-size:28px;font-weight:700;margin-top:6px;line-height:1.2">{{WEEKDAY}}, {{DATE}}</div>
+  <div style="font-size:14px;margin-top:8px;opacity:0.92">{{TAGLINE}}</div>
+</td></tr>
+
+<!-- EXECUTIVE SUMMARY -->
+<tr><td style="padding:28px 32px 8px 32px">
+  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{{HEADER_COLOR}};font-weight:700;margin-bottom:10px">Executive Summary</div>
+  <div style="font-size:16px;line-height:1.6;color:#2c2c2c">
+    {{EXECUTIVE_SUMMARY_PARAGRAPHS}}
+  </div>
+</td></tr>
+
+<!-- DIVIDER — uses bgcolor so the accent rule is visible -->
+<tr><td style="padding:0 32px"><div bgcolor="{{HEADER_COLOR}}" style="height:2px;background-color:{{HEADER_COLOR}};opacity:0.25;margin:20px 0;font-size:0;line-height:0">&nbsp;</div></td></tr>
+
+<!-- TOP STORIES -->
+<tr><td style="padding:8px 32px 16px 32px">
+  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{{HEADER_COLOR}};font-weight:700;margin-bottom:14px">Top Stories</div>
+  <!-- Repeat one block per story: -->
+  <div style="margin-bottom:18px;padding-left:14px;border-left:3px solid {{HEADER_COLOR}}">
+    <div style="font-size:16px;font-weight:600;color:#2c2c2c;line-height:1.4">{{STORY_HEADLINE}}</div>
+    <div style="font-size:14px;line-height:1.55;color:#4a4a4a;margin-top:6px">{{STORY_BODY}}</div>
+    <div style="font-size:12px;color:#a2a3a4;margin-top:6px">Sources: {{STORY_SOURCES}}</div>
+  </div>
+</td></tr>
+
+<!-- QUICK HITS -->
+<tr><td style="padding:0 32px 16px 32px">
+  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{{HEADER_COLOR}};font-weight:700;margin-bottom:10px">Quick Hits</div>
+  <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:#4a4a4a">
+    {{QUICK_HITS_LIST_ITEMS}}
+  </ul>
+</td></tr>
+
+<!-- SOURCES READ TODAY -->
+<tr><td style="padding:8px 32px 28px 32px">
+  <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#a2a3a4;font-weight:700;margin-bottom:8px">Sources Read Today</div>
+  <div style="font-size:12px;color:#717273;line-height:1.6">{{SOURCES_LIST}}</div>
+</td></tr>
+
+<!-- FOOTER -->
+<tr><td bgcolor="#f6f6f6" style="background-color:#f6f6f6;padding:18px 32px;text-align:center;font-size:11px;color:#a2a3a4">Synthesized for Nina &middot; {{WEEKDAY}} edition &middot; Aras Learning &amp; Development</td></tr>
+
+</tbody></table></td></tr></tbody></table>
+</div>
