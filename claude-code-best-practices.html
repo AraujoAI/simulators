@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Best Practices — One-Page Brief</title>
+<style>
+  :root { --ink:#1b2a4a; --accent:#3056d3; --muted:#5b6472; --line:#e3e7ee; --bg:#f6f8fc; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; padding:32px 16px;
+  }
+  .sheet {
+    max-width:820px; margin:0 auto; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:40px 44px; box-shadow:0 6px 24px rgba(27,42,74,.06);
+  }
+  h1 { font-size:1.7rem; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:.92rem; margin:0 0 4px; }
+  .verified { color:var(--muted); font-size:.82rem; font-style:italic; margin:0 0 24px; }
+  hr { border:none; border-top:1px solid var(--line); margin:24px 0; }
+  .practice { margin:0 0 22px; }
+  .practice h2 {
+    font-size:1.08rem; margin:0 0 6px; display:flex; gap:10px; align-items:baseline;
+  }
+  .num {
+    flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:.85rem; font-weight:700; display:inline-flex;
+    align-items:center; justify-content:center;
+  }
+  .practice p { margin:0 0 8px; color:#27313f; }
+  ul.sources { margin:0; padding-left:36px; }
+  ul.sources li { margin:2px 0; font-size:.93rem; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .note {
+    background:var(--bg); border:1px solid var(--line); border-radius:10px;
+    padding:14px 18px; font-size:.86rem; color:var(--muted); margin-top:8px;
+  }
+  @media print { body { background:#fff; padding:0; } .sheet { box-shadow:none; border:none; } }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <h1>Claude Code Best Practices</h1>
+    <p class="sub">A one-page brief. Six field-tested practices, each backed by three sources.</p>
+    <p class="verified">Every link was opened and confirmed to be a live page that supports its claim. Sources verified 2026-06-27 against Anthropic's official Claude Code documentation.</p>
+    <hr>
+
+    <section class="practice">
+      <h2><span class="num">1</span> Treat the context window as your primary constraint</h2>
+      <p>Claude's context window holds the entire conversation — every message, file read, and command output — and performance degrades as it fills. Reset it with <code>/clear</code> between unrelated tasks instead of letting stale context pile up.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></li>
+        <li><a href="https://code.claude.com/docs/en/context-window">Explore the context window</a></li>
+        <li><a href="https://code.claude.com/docs/en/costs">Manage costs effectively</a></li>
+      </ul>
+    </section>
+
+    <section class="practice">
+      <h2><span class="num">2</span> Give Claude persistent project context in a CLAUDE.md file</h2>
+      <p>CLAUDE.md is read at the start of every session. Put the things Claude can't infer — build/test commands, conventions, project layout, and "always do X" rules — in it, and keep it concise (aim for under ~200 lines) so instructions aren't lost.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project (CLAUDE.md)</a></li>
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices — Write an effective CLAUDE.md</a></li>
+        <li><a href="https://code.claude.com/docs/en/costs">Manage costs — keep CLAUDE.md small</a></li>
+      </ul>
+    </section>
+
+    <section class="practice">
+      <h2><span class="num">3</span> Explore and plan before you code</h2>
+      <p>Jumping straight to editing can solve the wrong problem. Use <strong>plan mode</strong> to have Claude research and propose changes without touching files, then review and approve the plan before implementation begins.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices — Explore first, then plan, then code</a></li>
+        <li><a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode — Plan mode</a></li>
+        <li><a href="https://code.claude.com/docs/en/common-workflows">Common workflows — Plan before editing</a></li>
+      </ul>
+    </section>
+
+    <section class="practice">
+      <h2><span class="num">4</span> Delegate research to subagents to keep your main context clean</h2>
+      <p>Subagents run in their own separate context window and report back only a summary, so heavy codebase exploration doesn't flood your main conversation — and independent subagents can run in parallel.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a></li>
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices — Use subagents for investigation</a></li>
+        <li><a href="https://code.claude.com/docs/en/common-workflows">Common workflows — Delegate research to subagents</a></li>
+      </ul>
+    </section>
+
+    <section class="practice">
+      <h2><span class="num">5</span> Give Claude a way to verify its own work</h2>
+      <p>Without a check it can run, "looks done" is the only signal available. Provide a verification target — a test suite, a build exit code, or a screenshot to compare — so Claude can iterate to a pass/fail result instead of leaving you as the loop.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices — Give Claude a way to verify its work</a></li>
+        <li><a href="https://code.claude.com/docs/en/costs">Manage costs — Give verification targets</a></li>
+        <li><a href="https://code.claude.com/docs/en/common-workflows">Common workflows — Work with tests</a></li>
+      </ul>
+    </section>
+
+    <section class="practice">
+      <h2><span class="num">6</span> Be specific, and course-correct early</h2>
+      <p>Precise prompts — naming the file, the constraint, and an example pattern — reduce the corrections needed. And when Claude heads the wrong way, stop and redirect it immediately rather than letting failed approaches pollute the context.</p>
+      <ul class="sources">
+        <li><a href="https://code.claude.com/docs/en/best-practices">Best practices — Provide specific context / course-correct early</a></li>
+        <li><a href="https://code.claude.com/docs/en/costs">Manage costs — Write specific prompts</a></li>
+        <li><a href="https://code.claude.com/docs/en/common-workflows">Common workflows — Prompt recipes</a></li>
+      </ul>
+    </section>
+
+    <hr>
+    <p class="note"><strong>Verification note:</strong> Each link above was fetched on 2026-06-27 and confirmed to (a) return a live page and (b) contain text that backs the adjacent claim. All sources are Anthropic's official Claude Code documentation (code.claude.com/docs).</p>
+  </main>
+</body>
+</html>
